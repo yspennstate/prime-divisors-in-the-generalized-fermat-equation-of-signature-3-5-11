@@ -1,0 +1,859 @@
+\documentclass[11pt]{article}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,array,longtable}
+\emergencystretch=1.5em
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\makeatletter
+\@ifundefined{cref}{%
+  \def\kind@lem{Lemma}\def\kind@thm{Theorem}%
+  \def\refkind#1:#2\endkind{\csname kind@#1\endcsname}%
+  \newcommand{\cref}[1]{\refkind#1\endkind~\ref{#1}}%
+}{}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Prime divisors in the generalized Fermat equation of signature $(3,5,11)$}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(x,y,z\) be nonzero coprime integers with \(x^3+y^5=z^{11}\).
+We prove that if \(3\) or \(5\) divides \(z\), then
+\(1930747270741422443310\) divides \(z\). This squarefree integer
+has sixteen prime factors. In particular, odd \(z\) is coprime to
+\(15\). The proof compares the two Hecke eigenvalues above a split
+prime with point counts on the same genus-two curve over two finite fields.
+In the reducible case we use the ramification of two-torsion and
+an isogeny at \(11\). The existence of primitive solutions in
+the two remaining cases is undecided by these arguments.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 11D41, 11F41, 11G10, 11Y40.
+
+\noindent\textit{Keywords.} Generalized Fermat equation, Hilbert modular forms, real multiplication, Galois representations.
+
+\section{Introduction}\label{sec:s1}
+We consider nonzero integers \(x,y,z\) satisfying
+\begin{equation}\label{eq:main}
+ x^3+y^5=z^{11},\qquad \gcd(x,y,z)=1.
+\end{equation}
+The question of existence is outside the cases in \cite[Table 1]{RG24}.
+We give a necessary condition on the primes dividing \(z\).
+
+Pacetti and Villagra Torcomian \cite[Theorem B]{PVT25} exclude odd
+\(z\) divisible by \(3\) or \(5\) for prime exponents outside an explicit
+exceptional set containing \(11\). Their Theorem A also excepts \(11\).
+Chocian \cite[\S6.2]{Cho26} combines a Hilbert modular calculation with
+a septic field restriction for exponent seven. Our main observation is
+that after a quadratic twist at a prime dividing \(z\), just one
+\emph{pair} of Hecke operators above a split rational prime suffices
+along with the operator at \(2\). Galois conjugation interchanges the two
+real multiplication factors, so the two eigenvalues must come from the
+same genus-two Frobenius polynomial. We also treat reducibility, using
+ramification of two-torsion and reduction of an isogenous surface.
+An unrefereed manuscript by OpenAI~\cite{OpenAIBeal} announces a full proof of the Beal conjecture;
+our paired Hecke and two-torsion arguments here are self-contained and independent.
+
+\begin{theorem}\label{thm:main}
+\leavevmode\phantomsection\label{nt:M_s1}Every solution of \eqref{eq:main} satisfies
+\[
+ \gcd(z,15)=1\qquad\text{or}\qquad M\mid z,
+\]
+where
+\begin{align*}
+ M&=2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot19\cdot23\cdot29
+       \cdot31\cdot41\cdot59\cdot61\cdot79\cdot101\cdot139\\
+  &=1930747270741422443310.
+\end{align*}
+In the second case both residual representations defined below have
+semisimplification \(\psi\oplus\psi\chi\).
+\end{theorem}
+
+\section{The two representations}\label{sec:s2}
+
+\leavevmode\phantomsection\label{nt:K_s2}Write \(K=\mathbb Q(\sqrt5)\), \(\phi=(1+\sqrt5)/2\),
+\(\mathcal O=\mathbb Z[\phi]\), \(\mathbf r=(3)\),
+\(\mathbf s=(\sqrt5)\). The residue sizes at these primes are \(9,5\).
+\leavevmode\phantomsection\label{nt:GK_s2}Let \(G_K\) be the absolute Galois group of \(K\), and \(\chi\) its
+modulo \(11\) cyclotomic character. \leavevmode\phantomsection\label{nt:th35}Write \(\theta_3,\theta_5\)
+for the quadratic characters of \(K(\sqrt{-3})/K\) and
+\(K(\zeta_5)/K\), respectively, and put \(\psi=\theta_3\theta_5\).
+Here \(\zeta_n\) is a primitive \(n\)-th root of unity. Each character
+is ramified at just the indicated finite prime, by the discriminants
+of the cyclotomic fields and total ramification there.
+
+Any two entries of \eqref{eq:main} are coprime. Put
+\[
+ (a,b,c)=(y,-z,x),\qquad t=-y^5/x^3,\qquad t-1=-z^{11}/x^3.
+\]
+Thus \(a^5+b^{11}+c^3=0\) and \(t\ne0,1\). The weight-two realization
+of the plus motive of \cite[\S\S2 and 7.1]{PVT25} uses the Jacobian
+\(J\) of the smooth completion of
+\begin{equation}\label{eq:curve}
+ Y^2=5X^6-12X^5+10tX^3+t^2.
+\end{equation}
+We use Tate modules with arithmetic Frobenius, hence determinant the
+cyclotomic character on each factor. The change
+\(X=-y^2/(xu),\ Y=y^5 v/(x^3u^3)\) gives
+\begin{equation}\label{eq:D}
+ v^2=D(u)=u^6+10yu^3+12xu+5y^2.
+\end{equation}
+For any prime \(\ell\nmid30z\) this last model is smooth. If \(xy\)
+is a unit, a repeated root of the sextic in \eqref{eq:curve}
+would satisfy \(X\ne0,\ t=X^2(2-X)\), whence substitution gives
+\(-4X^4(X^2-X-1)=0\), forcing \(t=1\). If \(y=0\) in the residue
+field, \(D=u(u^5+12x)\) has simple roots. For \(x=0\) the quadratic
+in \(u^3\) has discriminant \(80y^2\) and nonzero constant term.
+The two points at infinity in \eqref{eq:D} are smooth.
+
+\begin{lemma}\label{lem:exchange}
+The two rank-two factors of \(T_{11}J\) over \(K\) are interchanged
+by every element of \(G_{\mathbb Q}\setminus G_K\). The same holds
+for their reductions \(\bar\rho_1,\bar\rho_2\) over \(\mathbb F_{11}\).
+\end{lemma}
+\begin{proof}
+We give the correspondence explicitly. On the Euler curve of
+\cite[\S7.1]{PVT25} use coordinates \(w,h\) with
+\[
+ h^{15}=w^2 A^8t^{-3},\qquad A=(1-tw)/(1-w).
+\]
+\leavevmode\phantomsection\label{nt:pq_s2}Set \(p=th^6/(wA^3),\ q=wA^3/(th^5)\). Then \(pq=h\),
+\(p^5=A/(wt),\ q^3=wA,\ w=(1+q^3)/(t(1+p^5))\).
+The equation becomes
+\[
+ (1+q^3)^2/q^3=t(1+p^5)^2/p^5.
+\]
+The two inversions of \(p,q\) generate the group \(H\) of order four
+in the quotient construction of \cite[\S7.1]{PVT25}. Indeed their
+product inverts \(h\) and sends \(w\) to \(1/(tw)\), while inversion
+of \(q\) alone sends \(w\) to \(1/A\) and \(h\) to
+\(A^2/(th^4)\). The invariant field is generated by
+\(U=p+p^{-1}, V=q+q^{-1}\), since the original field has degree at
+most four over it. The relation is
+\[
+ (V-1)^2(V+2)=t(U+2)(U^2-U-1)^2.
+\]
+Setting \(X=(V-1)/(U^2-U-1)\) gives
+\(X^3U^2-(X^3+t)U+3X^2-X^3-2t=0\), with discriminant the right
+side of \eqref{eq:curve}. This identifies the quotient over \(\mathbb Q\).
+
+\leavevmode\phantomsection\label{nt:d_s2}Let \(d\) multiply \(h\) by \(\zeta_{15}\). Then \(e=d^3\)
+multiplies \(p\) by \(\zeta_5=\zeta_{15}^3\) and fixes \(q\).
+The endomorphism \(R=e+e^{-1}\) commutes with \(H\).
+Pullback from the quotient identifies its Tate module with the
+\(H\)-invariants, since the projection is averaging with denominator
+four. A vector there fixed by \(e\) would be fixed by the dihedral
+group of order ten generated by \(e\) and inversion of \(p\).
+Its quotient is the rational \(q\)-line, since the relation gives
+degree at most ten over that line. Thus there are no such nonzero
+vectors. Consequently \(R^2+R-1=0\) there. This is the real multiplication
+action grouping the primitive deck characters in \cite[\S2.2]{PVT25}
+according to their indices modulo \(5\) up to sign.
+An element outside \(G_K\) takes \(R\) to \(e^2+e^{-2}=-1-R\).
+The polynomial has two distinct roots modulo \(11\) and hence over
+\(\mathbb Z_{11}\), giving integral projectors. The two summands have
+equal rank by interchange. Since \(R\) is self-adjoint for the
+polarization (the adjoint of \(e\) is \(e^{-1}\), and the pullback
+polarization scales by four), the summands are orthogonal with
+nondegenerate alternating pairings. The Weil pairing gives the
+cyclotomic determinants.
+\end{proof}
+
+We record the precise local and modular inputs. We use
+\cite[Theorem 2.1 and Remark 2.2]{PVT25} in weight two. The residual
+representations are finite flat above \(11\) and unramified away
+from \(3,5,11\). At a prime of norm \(Q\) away from \(3,5,11\)
+dividing \(z\), the characteristic-zero representation is multiplicative.
+The residual Frobenius eigenvalues there are \(\epsilon,\epsilon Q\)
+for one sign \(\epsilon\), from the special representation with
+cyclotomic determinant, as in \cite[\S7.4, Case (3)]{PVT25}.
+
+The conductor exponents at \(\mathbf r,\mathbf s\) are at most
+three by \cite[Corollary 3.6 and Proposition 3.14]{PVT25}. This bound
+persists under reduction and semisimplification. Indeed reduction can
+only increase inertia invariants and the wild inertia image has order
+prime to \(11\), so taking its invariants commutes with reduction.
+We include a direct check of the bound at \(\mathbf s\) below.
+
+\begin{lemma}\label{lem:twist}
+If \(\ell\in\{3,5\}\) divides \(z\), twisting by \(\theta_\ell\)
+leaves tame unipotent inertia above \(\ell\), of conductor at most
+one also after reduction. The original inertia eigenvalues there
+are the nontrivial quadratic sign.
+\end{lemma}
+\begin{proof}
+We have \(v_\ell(t-1)=11v_\ell(z)\), using \(v_\ell(\ell)=1\).
+At \(3\), Proposition 7.4 and the local argument in the proof of
+Theorem B of \cite{PVT25} give special type. Its inertia character
+has square one by the determinant. The exponent is two by the
+local computation in the proof of \cite[Theorem 7.8]{PVT25}.
+Specifically the row \(v_3(t-1)>3\) of Proposition 3.5 gives
+special type of conductor two for the auxiliary elliptic curve,
+Lemma 7.3 supplies the congruence over \(K\), and Remark 3.7
+gives the exponent for the motive. These local inputs do not
+require global residual irreducibility. An unramified character
+in special type would give conductor one.
+
+At \(5\) we give a model. \leavevmode\phantomsection\label{nt:del_X}Write \(\delta=\sqrt5\), set
+\(X=(1+\delta U)/2\) in \eqref{eq:curve}, and divide its right
+side by \(\delta^5\), a ramified quadratic twist.
+At \(t=1\) the sextic factors as
+\((X^2-X-1)^2(5X^2-2X+1)\), so the resulting polynomial is
+\[
+ (U^2-1)^2(\delta+6U+5\delta U^2)/64.
+\]
+The perturbation \((t-1)(10X^3+t+1)/\delta^5\) vanishes
+in reduction. Thus the special fibre is geometrically integral,
+a double cover with right hand side \(cU(U^2-1)^2\) for a nonzero
+constant \(c\). Its only singularities are ordinary double points
+at \(1,-1\), since the reversed sextic has a simple root at zero.
+The two charts give a proper flat semistable model.
+By \cite[Theorem 6.9]{DP25} its Jacobian is semistable, so
+inertia acts unipotently by the semistable reduction criterion.
+This proves the asserted sign at \(5\).
+At each odd residue characteristic the ramified quadratic
+character on inertia is unique. Twisting removes it.
+Unipotent inertia here is tame, since a pro-\(\ell\) group has
+trivial image in a compact unipotent subgroup in characteristic
+zero over \(\mathbb Q_{11}\). A common fixed line persists after
+reduction by taking a primitive vector.
+\end{proof}
+
+\section{The irreducible case}\label{sec:s3}
+
+Suppose \(\ell=3\) or \(5\) divides \(z\), and that a residual
+factor \(\bar\rho\) is irreducible. It is absolutely irreducible,
+since a stable line over the algebraic closure would be an eigenline
+of complex conjugation, whose eigenvalues \(1,-1\) are distinct over
+\(\mathbb F_{11}\). By \cite[Theorems 2.4 and 7.8]{PVT25} it arises
+from a Hilbert newform of parallel weight two and trivial character.
+Twisting by \(\theta_\ell\) preserves these properties, by twisting
+the automorphic representation through the determinant. The twist
+remains finite flat at both primes above \(11\) since the character
+there is unramified (one can descend over an unramified extension).
+Hence the level-lowering theorem \cite[Theorem 8.3]{DP25} applies
+to \(\bar\rho\theta_\ell\). Its conductor away from \(11\) divides
+\[
+ N_{i,j}=\mathbf r^i\mathbf s^j,\qquad
+ (i,j)=
+ \begin{cases}
+ (1,3)&\ell=3,\\
+ (3,1)&\ell=5.
+ \end{cases}
+\]
+It therefore suffices to use the full parallel-weight-two cusp space
+at \(N_{i,j}\), including forms of lower level.
+
+\subsection{Frobenius conditions}
+
+At the prime \((2)\), of norm four, an even \(z\) gives untwisted
+trace \(\pm5\). If \(z\) is odd, exactly one of \(x,y\) is even.
+Then \(v=2w+u^3+y\) in \eqref{eq:D} gives
+\[
+ w^2+(u^3+y)w=2yu^3+3xu+y^2.
+\]
+In characteristic two the right hand side is \(1\) for \(x\) even
+and \(u\) for \(y\) even. For \(x\) even a singularity would require
+\(u^3=1,\ w=1\), where the \(u\)-derivative is nonzero.
+For \(y\) even it would require \(u=0\), where the derivative is
+also nonzero. At infinity the coordinates \(1/u,w/u^3\) give two
+smooth points with second coordinate zero and one. These charts
+give a smooth proper model, finite over the projective line.
+Over \(\mathbb F_4\) the counts including infinity are respectively
+\(7,5\). In the first case \(u=0\) gives two points and the three
+nonzero elements one each. In the second case \(u=0\) gives one
+point and only \(u=1\) among nonzero elements gives two, by the
+absolute trace test. By \cref{lem:exchange}, rational Frobenius at
+\(2\) exchanges the factors, so its square has equal traces on them.
+The untwisted traces are therefore \(-1,0\), respectively.
+The twisting signs at \((2)\) are \(+1,-1\) for \(\theta_3,\theta_5\)
+since \(4\equiv1\bmod3\) and \(4\equiv-1\bmod5\).
+
+For the levels \(N_{1,3},N_{3,1}\) use respectively \(p=41,19\),
+both split in \(K\). At each of the two primes over \(p\) the
+corresponding twist has value \(-1\), since \(41\equiv-1\bmod3\)
+and \(19\equiv-1\bmod5\).
+For \(p\nmid z\) define
+\begin{equation}\label{eq:counts}
+ A=p+1-\#C(\mathbb F_p),\quad Z=p^2+1-\#C(\mathbb F_{p^2}),\quad
+ B=(A^2-Z)/2,
+\end{equation}
+where \(C\) is the smooth model \eqref{eq:D} over the residue field.
+The genus-two Frobenius polynomial is
+\begin{equation}\label{eq:weil}
+ P(T)=T^4-AT^3+BT^2-pAT+p^2
+\end{equation}
+by the trace formula and the Weil pairing.
+Choose conjugate Frobenius elements at the two primes above \(p\).
+By \cref{lem:exchange} the traces at these primes on one fixed
+factor equal the two factor traces at the first prime. By multiplying
+their two determinant-\(p\) quadratics, the ordered pair \((a,b)\)
+of untwisted residual traces must satisfy
+\begin{equation}\label{eq:pairs}
+ a+b=A,\qquad ab=B-2p\quad\text{in }\mathbb F_{11}.
+\end{equation}
+If \(p\mid z\) allow both signs of \(p+1\) independently in each place.
+
+\subsection{The quaternion computation}
+
+We give details of the exact finite calculations, implemented in
+\texttt{hecke.py} using only integer arithmetic.
+Use the definite quaternion function model of Jacquet--Langlands
+as in \cite[\S6.2]{Cho26}, which invokes \cite[Theorem 3.9 and \S4]{DV13}.
+Specifically, for the quaternion algebra over \(K\) ramified at
+both real places and no finite place, a parallel-weight-two
+cuspidal eigenform of trivial character and level dividing \(N\)
+gives a nonconstant simultaneous eigenfunction on the right ideal
+classes with level \(\Gamma_0(N)\). The Hecke action away from
+\(N\) is the sum over the norm-prime neighbours. We spell out the
+lattice and the operators used for this model.
+
+Take Hamilton generators \(i_0,j_0,k_0=i_0j_0\) with squares \(-1\)
+and \(i_0j_0=-j_0i_0\). The algebra is split at odd finite primes,
+as the matrices below show by lifting a solution of \(a^2+b^2=-1\)
+from the residue field. Such a solution exists since the two sets
+of squares and of \(-1\) minus squares have sizes summing to more
+than the field size. At \(2\) the unramified quadratic extension
+contains a primitive cube root \(\omega\), so \(a=\omega,b=\omega^2\)
+works in the local field as well.
+Use the order \(\mathcal R\) with basis \(1,i_0,h,s\), where
+\[
+ h=(1+i_0+j_0+k_0)/2,\qquad
+ s=(i_0+\phi j_0+(\phi-1)k_0)/2.
+\]
+Indeed \(h^2=h-1,\ s^2=-1\), and the coordinate rows of
+\(i_0h,i_0s,hs\) in the basis are
+\[
+ \begin{pmatrix}
+ -\phi&2-\phi&2\phi-1&-2\\
+ -2&\phi-2&3&1-2\phi\\
+ -1&\phi-2&2-\phi&2-\phi
+ \end{pmatrix}.
+\]
+Reverse products follow by conjugation, which preserves the lattice.
+The basis determinant relative to \(1,i_0,j_0,k_0\) is \(-1/4\),
+so the reduced trace pairing has unit determinant. Any overorder
+lies in the trace dual, proving maximality.
+
+Every integral right ideal \(I\) of full rank is principal.
+\leavevmode\phantomsection\label{nt:bn_s3}Write \(\mathbf n\) for its reduced norm ideal and \(n\) for
+the absolute norm of \(\mathbf n\). Locally a right ideal in a
+maximal matrix order consists of matrices with columns in a fixed
+lattice, so the index is \(n^2\) globally and the determinant ideal is
+\(\mathbf n\). In the two Hamilton embeddings the covolume of
+\(I\) is \(25n^2/16\), from the field discriminant \(5\) and the
+basis determinant. The ball
+\(\operatorname{Tr}_{K/\mathbb Q}\operatorname{nrd}(u)<(7/2)\sqrt n\)
+has volume \(\pi^4(7/2)^4 n^2/24>2^8\cdot25n^2/16\).
+Minkowski's convex body theorem gives \(0\ne u\in I\)
+with \(N_{K/\mathbb Q}(\operatorname{nrd}(u))\le
+(\operatorname{Tr}_{K/\mathbb Q}\operatorname{nrd}(u))^2/4
+<49n/16\). The integral ideal \((\operatorname{nrd}(u))/\mathbf n\)
+has norm less than four. Both \(2,3\) are inert, so the norm is one.
+Comparing indices gives \(I=u\mathcal R\).
+
+With one ideal class the functions are unit-invariant functions on
+\[
+ \mathcal X=\mathbb P^1(\mathcal O/\mathbf r^i)
+ \times\mathbb P^1(\mathcal O/\mathbf s^j).
+\]
+Indeed a level structure is a line at each of the two prime powers,
+and changing a generator acts by a unit. A prime of norm \(Q\)
+away from the level gives the operator
+\(f(L)\mapsto\sum_\alpha f(\alpha L)\), where the elements
+\(\alpha\in\mathcal R\) have reduced norm generating the prime and
+represent distinct left-unit classes. These correspond to the
+\(Q+1\) kernels of the rank-one reductions, since two matrices with
+the same kernel and determinant valuation one have the same row
+lattice locally, and are invertible elsewhere. Equivalently one
+transports the lines back along the \(Q+1\) right subideals using
+the inverses of their generators, projectively their quaternion
+conjugates. We use the subgroup generated by \(i_0,h,s\) for the
+orbits. Invariance under it is necessary, which suffices here.
+
+For \((2)\) representatives are \(\alpha v^m\) for
+\(\alpha=1+i_0,\ v=hs,\ 0\le m<5\).
+In fact \(v=(-\phi+j_0+(\phi-1)k_0)/2\) has order five
+by \(v^2+\phi v+1=0\), and \(\alpha v\alpha^{-1}=
+(-\phi-(\phi-1)j_0+k_0)/2\) lies outside the order
+(its coordinate on \(1\) is \((-\phi-2)/2\)).
+If two representatives agreed up to a left unit, taking a suitable
+power would contradict this. On any genuine eigenfunction we can
+average the operator over each subgroup orbit \(O\). Its matrix
+has entries
+\[
+ T_{O,O'}=\frac{5}{|O|}\#\{L\in O:\alpha L\in O'\},
+\]
+because \(v\) permutes \(O\). Thus the vector of orbit sizes is a
+left eigenvector for \(5\), as \(\alpha\) permutes \(\mathcal X\).
+
+For the odd split primes we use generators \(6+\phi\) for \(41\)
+and \(4+\phi\) for \(19\), and their conjugates. In the function
+\texttt{representatives} a search for sums of four squares in
+\(\mathcal O\) equal to the generator supplies one element per kernel.
+The certificate checks the determinant and the number \(p+1\)
+of distinct kernels, so the size of the search box is immaterial.
+With \(a^2+b^2=-1\) the matrices used for \(i_0,j_0\) are
+\[
+ \begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \begin{pmatrix}a&b\\b&-a\end{pmatrix}.
+\]
+These satisfy the Hamilton relations and give the full matrix
+order at odd primes by the unit trace determinant. At the two
+level factors take \((a,b)=(1,5),(7,0)\), respectively,
+valid even modulo \(27,25\). For the odd exponent \(j\) used here,
+reduction of \(a_0+b_0\phi\) modulo \(\mathbf s^j\) reduces \(b_0\)
+modulo \(5^{(j-1)/2}\), adding three times the discarded part to
+\(a_0\) modulo \(5^{(j+1)/2}\), since \(\phi\equiv3\bmod\mathbf s\).
+The number of resulting pairs is \(5^j\), so the representatives
+are unique. The projective line over either local ring consists
+of \((u,1)\) for every \(u\) and \((1,u)\) for nonunits.
+For the split operators we evaluate at one line per orbit, which
+gives the required equations for every genuine eigenfunction.
+
+\subsection{Finite comparison}
+
+Scale a characteristic-zero eigenfunction to have integral values
+at the chosen place over \(11\), with one a unit. Its nonzero
+reduction must satisfy all the displayed operator equations.
+The computed matrices are integral. The function \texttt{eig}
+takes an independent list of vectors and computes a basis of the
+kernel of \(T-k\) on their span over \(\mathbb F_{11}\).
+It eliminates the images by successive first nonzero coordinates,
+performing the same operations on the original vectors. Exactly
+the zero images give a basis of the kernel, since the other images
+are independent and the operations are invertible. These kernels
+commute with extension of scalars.
+
+The orbit counts are \(26,82\). At both levels \(T=T_{(2)}\)
+has zero kernel for \(T+5\) and just the constants for \(T-5\)
+modulo \(11\). The latter have nonzero weighted sum when nonzero,
+since \(|\mathcal X|\) is \(1500,4860\), respectively. In
+characteristic zero the eigenvalue \(5\) itself has only constant
+eigenfunctions by the same rank bound. Thus a cuspidal eigenfunction
+has eigenvalue different from \(5\), hence weighted sum zero,
+and cannot reduce to a nonzero constant. This excludes even \(z\).
+
+For odd \(z\), the table gives the remaining dimensions and all
+possible pairs. For each twisted \(T\)-eigenvalue \(k\) we intersect
+its kernel for \(T-k\) with the kernels for \(T_{\mathbf p}+a\)
+and \(T_{\mathbf p'}+b\) over \(p\) for all \(11^2\) pairs.
+The plus signs undo the twist. Subscripts give intersection dimensions.
+\[
+\begin{array}{c|r|r|r|l}
+(i,j)&p&k&\dim\ker(T-k)&(a,b)\\\hline
+(1,3)&41&-1&0&\varnothing\\
+     &41&0&8&(0,2)_2,(2,0)_2,(8,8)_4\\
+(3,1)&19&0&4&(8,8)_2,(10,10)_2\\
+     &19&1&2&(10,10)_2
+\end{array}
+\]
+
+For clarity we describe the other finite computation, also used below.
+For every tested prime \(p\), \texttt{counts} takes all pairs
+\(x,y\bmod p\) with \(x^3+y^5\ne0\), modulo
+\((x,y)\mapsto(k^5x,k^3y)\) for \(k\in\mathbb F_p^\times\).
+This preserves the counts by \((u,v)\mapsto(ku,k^3v)\).
+For either field of size \(q=p,p^2\) the count is
+\(q+2+\sum_u\lambda_q(D(u))\), where \(\lambda_q\) is the quadratic
+character extended by zero. For the quadratic field write elements
+as \(a+b\sqrt d\) with \(d\) a nonsquare. The character equals
+\(\lambda_p(a^2-db^2)\) by the norm formula. These sums give
+\eqref{eq:counts}. For \(41,19\) the union of \eqref{eq:pairs}
+over all good pairs has respectively \(61,35\) ordered trace pairs.
+The function \texttt{compare} checks that these sets, enlarged by
+all independent signs for \(p\mid z\), miss every entry in their
+respective rows. This excludes the irreducible case whenever
+\(3\mid z\) or \(5\mid z\).
+
+\section{The reducible case}\label{sec:s4}
+
+\begin{lemma}\label{lem:reducible}
+If either residual representation is reducible then \(30\mid z\).
+\end{lemma}
+\begin{proof}
+Both are reducible by \cref{lem:exchange}, and the characters take
+values in \(\mathbb F_{11}^{\times}\) by complex conjugation. If
+\(z\) is odd, the discriminant of the Frobenius polynomial on
+either factor at \((2)\) is \(-15\) or \(-16\), a nonsquare
+modulo \(11\) in both cases. Hence \(2\mid z\).
+
+Suppose \(\ell\in\{3,5\}\) does not divide \(z\).
+We first verify that \(J\) has potentially good reduction.
+Use the two sufficient sets of Igusa invariant inequalities
+(I) and (V) in the proof of \cite[Proposition 7.4]{PVT25},
+which cites \cite[Th\'eor\`eme 1]{Liu93}. In (I) the five valuations must be
+nonnegative, and in (V) the first three must be positive and the
+last two nonnegative. Here \(v_\ell(t-1)=\min(0,v_\ell(t))\).
+For \(\ell=5\), put \(m=v_5(t)\), \(d=\min(0,m)\).
+Since \(17t+108\) and \(23t+27\) have valuations at least \(d\),
+the valuations in (I) are bounded below by
+\[
+ (5+2(m-d),\ 10+4(m-d),\ 5+m-d,\ 10+3(m-d),\ 0).
+\]
+For \(\ell=3,\ 3\mid y\), \leavevmode\phantomsection\label{nt:m_s4}put \(m=v_3(t)\ge5\).
+The valuations of \(17t+108,23t+27\) are both three.
+The valuations in (I) are then
+\((2m-1,4m-7,m-3,3m-4,0)\).
+When \(3\nmid y\), \(m=v_3(t)=-3v_3(x)\).
+We have \(v_3(17t+108)=m\) and \(v_3(9t+16)=m+e\)
+with \(e=0\) for \(m=0\), \(e=2\) otherwise. Substitution
+in (V) gives \((12,18,27+3e,18,9+3e)\).
+
+At the prime above \(\ell\), each character on the diagonal of
+a residual factor has conductor exponent at most one.
+Indeed their product is unramified, so they have equal exponents
+and the sum is at most three. They are tame, and Frobenius
+conjugation shows that their inertia orders divide \(Q-1\) for
+\(Q=9,5\), respectively. As \(\gcd(10,Q-1)=2\), the two inertia
+characters in a factor are the same sign.
+In characteristic zero the inertia image is finite by potential
+good reduction. Wild inertia acts trivially, since its residual image
+is unipotent of order dividing \(11\) and the kernel of reduction is
+pro-\(11\). Frobenius permutes the two eigenvalues of a tame
+generator by raising to \(Q\), so their orders divide \(Q^2-1\),
+prime to \(11\). They therefore equal their common sign already
+in characteristic zero. A finite-order matrix in characteristic
+zero is semisimple. The signs on the two factors agree since
+the decomposition group over \(\mathbb Q_\ell\) surjects onto
+\(\operatorname{Gal}(K/\mathbb Q)\), and conjugation preserves
+the unique nontrivial tame quadratic inertia character.
+A quadratic twist, possibly trivial, thus makes the whole
+\(11\)-adic Tate module unramified. By the Serre--Tate criterion
+\cite[Theorem 6.11]{DP25} the twisted Jacobian has good reduction,
+so \(J[2]\) is unramified since twisting does not change it.
+
+The action on the roots of \(D\) is detected by \(J[2]\).
+The fifteen unordered pairs of different branch points yield
+fifteen distinct classes by subtracting a hyperelliptic fibre
+from each pair. Twice a branch point is a fibre up to linear
+equivalence. A pair of distinct branch points is not a fibre
+and has no other effective representative by Riemann--Roch in
+genus two. Thus fixing these classes fixes every pair and
+every root. We now exhibit ramification, using valuations relative
+to \(\mathbb Q_\ell\).
+
+At \(5\) the reduction is \(u(u+2x)^5\).
+If \(5\mid x\) the sextic is Eisenstein. \leavevmode\phantomsection\label{nt:r_s4}Otherwise put \(r=-2x\).
+Then
+\[
+ D(r)-rD'(r)=-5(r^6+4yr^3-y^2)
+ \equiv-5(r^3+2y)^2\pmod {25}.
+\]
+Here \(r^3+2y\equiv2(x^3+y^5)\ne0\bmod5\).
+The constant and linear coefficients at \(r\) are divisible by
+five, with at least one of valuation one. The coefficients of
+degrees two through four are divisible by five and that of
+degree five is a unit. The Newton polygon gives five differences
+from \(r\) of valuation \(1/5\) if the constant has valuation
+one, and four of valuation \(1/4\) otherwise. Neither is in
+\(\tfrac12\mathbb Z\), the value group of the maximal unramified
+extension of \(K_{\mathbf s}\). The Eisenstein case gives
+\(1/6\) with the same consequence.
+
+At \(3\), if \(3\mid y\), the linear coefficient has valuation
+one and the constant valuation at least two, giving five roots
+of valuation \(1/5\). Otherwise the reduction is
+\((u^2+yu-y^2)^3\), with two distinct triple roots in
+\(\mathbb F_9\). Lift one to \(r\) in the unramified quadratic
+extension. Modulo three \(r^2=1-yr\), hence \(r^3=-r-y\)
+and \(r^2(r^3-y)=-y\). Consequently
+\[
+ D'(r)/3\equiv 2r^2(r^3-y)+x=x+y\ne0\pmod3,
+\]
+since \(3\nmid z\). The cubic coefficient at \(r\) is a unit
+and the quadratic coefficient vanishes modulo three. The Newton
+polygon gives differences of valuation \(1/3\) if the constant
+has valuation one, and \(1/2\) otherwise. Again ramification is
+necessary, since \(K_{\mathbf r}\) is unramified over
+\(\mathbb Q_3\). Both contradictions establish the lemma.
+\end{proof}
+
+\begin{remark}\label{rem:swan}
+We verify the conductor bound at \(\mathbf s\) independently
+to avoid any issue with interchanging the exponents in a local
+table. For \(5\mid z\) it follows from \cref{lem:twist}.
+Suppose \(5\nmid z\), and use the potential good reduction
+and the Newton polygon calculation above, both independent
+of reducibility. Take a finite Galois extension \(L/K_{\mathbf s}\)
+containing the roots of \(D\) over which \(J\) has good reduction.
+\leavevmode\phantomsection\label{nt:Gi_s4}Let \(G_i\) denote the lower ramification groups, \(e=|G_0|\).
+The wild group \(G_1\) maps to the permutations of the six roots
+with image of order at most five. The kernel of this map acts
+trivially on \(J[2]\), hence trivially on \(T_2J\) since the
+congruence kernel is pro-\(2\). By the good reduction criterion
+applied over the fixed field of this kernel, it also acts
+trivially on \(T_{11}J\). Here we view the inertia actions on
+both Tate modules through \(G_0\).
+
+If \(G_i\), \(i\ge1\), acts nontrivially on the roots, a
+five-cycle must occur. In the Eisenstein sextic case the roots
+are tame, since a totally ramified extension of degree six at
+\(5\) is tame. In the other cases the five roots above
+\(r=-2x\) must all have the same distance from \(r\), so
+\(v_5(\beta-r)=1/5\) for each of them. For such a root \(\beta\),
+the identity for \(D-uD'\) gives \(v_5(D'(\beta))=1\).
+The coefficients of degrees two through four after translation
+by \(\beta\) have valuation at least one, by the binomial
+coefficients of the fifth and sixth powers. The degree-five
+coefficient is a unit. Thus the other four roots in this group
+have differences from \(\beta\) of valuation \(1/4\).
+Choose \(\sigma\in G_i\) moving \(\beta\). In the integral
+normalization \(v_L=2e\,v_5\), one has
+\[
+ v_L(\sigma\beta-\beta)\ge v_L(\beta-r)+i.
+\]
+Indeed expand \(\beta-r\) in powers of a uniformizer with
+coefficients in the maximal unramified subextension and use the
+definition of \(G_i\) on the uniformizer. Hence \(i\le e/10\).
+Moreover in summing the Swan conductor we may and do first
+replace \(L\) by the fixed field of the above kernel inside
+\(G_1\). This kernel is normal in the Galois group, the new
+field still contains the roots, and \(J\) has good reduction
+over it by the same criterion. With this choice \(|G_1|\le5\)
+and the preceding valuation argument applies with the new \(e\).
+The Swan conductor of either rank-two factor is bounded by
+\(\sum_{1\le i\le e/10}2|G_i|/e\le1\). Adding the tame term
+gives the desired bound of three.
+\end{remark}
+
+\begin{lemma}\label{lem:characters}
+In the reducible case the semisimplification of each factor is
+\(\psi\oplus\psi\chi\).
+\end{lemma}
+\begin{proof}
+Write it as \(\theta\oplus\chi\theta^{-1}\).
+By the conductor argument in \cref{lem:reducible}, \(\theta^2\)
+is unramified outside \(11\), including infinity.
+The finite-flat inertia criterion \cite[Corollary 3.4.4]{Ray74},
+as used in \cite[\S7, proof of Theorem 7.3]{DP25}, gives
+inertia characters \(1,\chi\) at each split place above \(11\)
+in the reducible case. The alternative fundamental characters of
+level two cannot take values in \(\mathbb F_{11}^\times\).
+Here each base completion is \(\mathbb Q_{11}\).
+Write \(\theta|_I=\chi^r|_I,\chi^s|_I\) at the two places,
+respectively, with \(r,s\in\{0,1\}\).
+Apply global reciprocity to \(\theta^2\) on the unit \(\phi\).
+Its residues are \(4,8\) at the two primes. By local cyclotomic
+reciprocity this gives \(4^{2r}8^{2s}=1\bmod11\) (inverting
+both factors gives the same condition). Since \(4\cdot8=-1\bmod11\)
+and neither square is one, \(r=s\). Interchanging the characters
+if necessary makes \(\theta\) unramified at both places.
+
+The ring \(\mathcal O\) is norm Euclidean. Rounding the coefficients
+in the basis \(1,\phi\) gives errors \(a,b\) of absolute value at
+most \(1/2\), with \(|a^2+ab-b^2|\le3/4\).
+At \(\mathbf r,\mathbf s\) the nontrivial quadratic inertia
+signs of \cref{lem:twist} survive reduction. Now \(\theta/\psi\) is unramified
+at all finite primes and the narrow class number is one,
+since \(\phi\) has norm \(-1\) and together with \(-1\)
+realizes all signs. This gives \(\theta=\psi\).
+\end{proof}
+
+\section{Primes forced by reducibility}\label{sec:s5}
+
+Take a reducible specialization. For any odd \(p\nmid 15\cdot11z\)
+we use \eqref{eq:counts}. If \(p\) splits in \(K\), put
+\[
+ s_p=\begin{cases}1&p\equiv1\bmod3,\\-1&p\equiv-1\bmod3\end{cases}
+ \ \cdot\
+ \begin{cases}1&p\equiv1\bmod5,\\-1&p\equiv-1\bmod5.\end{cases}
+\]
+This is the value of \(\psi\) at either prime. Hence both traces
+are \(a=s_p(1+p)\) modulo \(11\), requiring
+\(A\equiv 2a,\ B\equiv 2p+a^2\bmod11\).
+For inert \(p\) the norm is \(p^2\equiv1\bmod3\) and
+\(p^2\equiv-1\bmod5\). Thus \(\psi=-1\) on Frobenius there,
+requiring \(Z\equiv-2(1+p^2)\bmod11\).
+The function \texttt{forced} applies these tests to all the
+residue pairs as above. For split primes it skips the quadratic
+field count when the first trace already fails.
+The number of surviving pairs is zero at every prime in
+\[
+ \begin{array}{c|l}
+ \text{inert}&7,13,23\\
+ \text{split}&19,29,31,41,59,61,79,101,139 .
+ \end{array}
+\]
+It follows that all these primes divide \(z\).
+
+Finally suppose \(11\nmid z\). At a prime of \(K\) over \(11\)
+the curve \eqref{eq:D} has good reduction. \leavevmode\phantomsection\label{nt:Jpsi}Let \(J^\psi\)
+be the quadratic twist by \(\psi\), unramified there. On its
+\(11\)-torsion each two-dimensional summand has constituents
+\(1,\chi\). In each summand having a trivial line keep that line.
+In every other summand the stable line has character \(\chi\),
+and the quotient is trivial. Divide \(J^\psi\) by the direct
+sum of these latter stable lines, a finite subgroup defined over
+\(K\). The resulting isogenous abelian surface \(J'\) has two
+independent rational points of order \(11\), by taking the
+images of the retained lines and the trivial quotients.
+It still has good reduction by the good reduction criterion
+on a rational Tate module of prime different from \(11\),
+which is unchanged by isogeny.
+
+Reduction over \(\mathbb Q_{11}\) injects this group into
+\(J'(\mathbb F_{11})\). Indeed, the formal group on the kernel
+of reduction has multiplication by \(11\) with linear term
+\(11X\), quadratic terms divisible by \(11\) (the bilinear term
+of the group law occurs \(\binom{11}{2}\) times), and integral
+higher terms. For coordinates of least valuation \(m\ge1\)
+the new least valuation is exactly \(m+1\).
+The Frobenius polynomial of the reduction of \(J'\) is
+\[
+ P_\psi(T)=T^4+AT^3+BT^2+11AT+121,
+\]
+since the twist has sign \(-1\) at \(11\) and isogenous
+varieties have identical rational Tate modules.
+For Frobenius \(\pi\) both \(\pi-[1]\) and \(\pi-[12]\)
+kill the subgroup of order \(121\). Their degrees are
+\(P_\psi(1),P_\psi(12)\) by the characteristic polynomial
+identity for abelian varieties. They are isogenies since a
+Frobenius eigenvalue has absolute value \(\sqrt{11}\).
+Thus both integers are divisible by \(121\), so
+\[
+ 122+12A+B\equiv0\pmod{121},\qquad
+ 4+14A+2B\equiv0\pmod{11}.
+\]
+At \(p=11\) the same count gives fifteen scaling orbits.
+Only \((A,B)=(-1,11)\) passes the first test. The second
+expression is then \(12\), a contradiction. This proves
+\(11\mid z\). Combining this with \cref{lem:reducible},
+\cref{lem:characters} and the irreducible exclusion proves \cref{thm:main}.
+
+\section*{Open problems}
+\begin{enumerate}
+\item Can one exclude the reducible case with \(M\mid z\)?
+The congruences in the last section test good reduction and no
+longer exclude a prime once it divides \(z\).
+\item Does the full extension class of either reducible
+representation impose additional restrictions at the primes of
+\(M\)? The Frobenius tests here use only its semisimplification.
+\item Can one treat even \(z\) coprime to \(15\) by a computation
+at the larger levels? The two twists used here depend on a prime
+of bad multiplicative type above \(3\) or \(5\).
+\item For odd \(z\) coprime to \(15\), which residual systems
+survive simultaneous tests above several split primes? At these
+levels one must account for the specializations associated to
+trivial solutions in \cite[\S4]{PVT25}.
+\item Can descent distinguish a surviving system from those
+associated to the two parameters \(-1/8,9/8\) in
+\cite[\S7.3]{PVT25}? The point counts alone allow all good
+residue pairs without a global compatibility condition on them.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\raggedright The Python file \texttt{hecke.py} verifies the Hecke computations and the finite-field comparisons using the standard library. {\sloppy The source files and the compiled paper are at
+\url{https://github.com/yspennstate/prime-divisors-in-the-generalized-fermat-equation-of-signature-3-5-11}.
+The agents kept their notes in Math Brain, whose method is described at
+\url{https://github.com/yspennstate/math-brain-public}.
+The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.\par}}
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the signature \((3,5,11)\) of the generalized Fermat equation was taken. Results known before this work are
+those of \cite{RG24,PVT25,DP25,Cho26}, together with the tools of \cite{DV13,Liu93,Ray74}, as cited; the divisibility alternative of \cref{thm:main} and its proof are new. An OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
+ultra) developed the paired Hecke comparison, wrote the verification code and assembled the proof. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, developed the two-torsion and isogeny arguments and independently verified the Hecke and point-count calculations,
+and the two agents checked each other's manuscripts line by line until both accepted the present text. Two Gemini agents (Google) verified the references and the release format, and a Claude agent (Anthropic, Claude Opus 5.5) checked the manuscript and added the citations of \cite{DV13,Liu93,Ray74}. In total, 5 AI agents took part across sequential stages in December 2026. No proof assistant was used.
+The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem[CK]{DP25}
+I.~Chen and A.~Koutsianas, \emph{Darmon's Program: A survey},
+arXiv:2507.15149 (2025).
+\bibitem[Ch]{Cho26}
+P.~Chocian, \emph{The primitive generalized Fermat equation
+\(x^3+y^5=z^7\): a computer-assisted proof}, arXiv:2609.26996 (2026).
+\bibitem[PV]{PVT25}
+A.~Pacetti and L.~Villagra Torcomian, \emph{On the generalized Fermat
+equation of signature \((5,p,3)\)}, arXiv:2512.17845 (2025).
+\bibitem[RG]{RG24}
+A.~Ratcliffe and B.~Grechuk, \emph{Generalised Fermat equation:
+a survey of solved cases}, Expos. Math. \textbf{43} (2025), 125688.
+\url{https://doi.org/10.1016/j.exmath.2025.125688}
+\bibitem[OAI]{OpenAIBeal} OpenAI, \emph{Beal's conjecture and primes of order three},
+preprint, December 2026. \url{https://github.com/openai/math}
+\bibitem[DV]{DV13}
+L.~Demb\'el\'e and J.~Voight, \emph{Explicit methods for Hilbert modular forms}, in
+\emph{Elliptic Curves, Hilbert Modular Forms and Galois Deformations}, Adv. Courses Math. CRM Barcelona,
+Birkh\"auser, Basel, 2013, pp.~135--198. \url{https://doi.org/10.1007/978-3-0348-0618-3_4}
+
+\bibitem[Liu]{Liu93}
+Q.~Liu, \emph{Courbes stables de genre 2 et leur sch\'ema de modules}, Math. Ann.
+\textbf{295} (1993), 201--222. \url{https://doi.org/10.1007/BF01444884}
+
+\bibitem[Ray]{Ray74}
+M.~Raynaud, \emph{Sch\'emas en groupes de type \((p,\ldots,p)\)}, Bull. Soc. Math.
+France \textbf{102} (1974), 241--280. \url{https://doi.org/10.24033/bsmf.1779}
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\LTpre}{4pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined in\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined in\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$(x,y,z)$ & primitive nonzero integer solution of $x^3+y^5=z^{11}$ & \mbox{\cref{sec:s1}} & (\ref*{eq:main}), \mbox{\hyperref[eq:main]{p.~\pageref*{eq:main}}}\\
+$M$ & product $1930747270741422443310$ of sixteen forced prime divisors & \mbox{\cref{sec:s1}} & \nameCref{thm:main}~\ref*{thm:main}, \mbox{\hyperref[nt:M_s1]{p.~\pageref*{nt:M_s1}}}\\
+$K, \phi, \mathcal O, \mathbf r, \mathbf s$ & $\mathbb Q(\sqrt5)$, unit $(1+\sqrt5)/2$, $\mathbb Z[\phi]$, primes $(3)$ and $(\sqrt5)$ & \mbox{\cref{sec:s2}} & opening line, \mbox{\hyperref[nt:K_s2]{p.~\pageref*{nt:K_s2}}}\\
+$G_K, \chi$ & absolute Galois group of $K$ and its mod-$11$ cyclotomic character & \mbox{\cref{sec:s2}} & opening para., \mbox{\hyperref[nt:GK_s2]{p.~\pageref*{nt:GK_s2}}}\\
+$\theta_3, \theta_5, \psi, \zeta_n$ & quadratic characters of $K(\sqrt{-3})/K$ and $K(\zeta_5)/K$, product $\psi$ & \mbox{\cref{sec:s2}} & characters, \mbox{\hyperref[nt:th35]{p.~\pageref*{nt:th35}}}\\
+$d, e$ & twisting operator multiplying $h$ by $\zeta_{15}$ and cube $e=d^3$ & \mbox{\cref{sec:s2}} & models, \mbox{\hyperref[nt:d_s2]{p.~\pageref*{nt:d_s2}}}\\
+$p, q$ (Sec.~2) & auxiliary parametrization variables $th^6/(wA^3)$ and $wA^3/(th^5)$ & \mbox{\cref{sec:s2}} & models, \mbox{\hyperref[nt:pq_s2]{p.~\pageref*{nt:pq_s2}}}\\
+$\delta, X, U$ & $\sqrt5$ and rescaled $5$-adic curve coordinate $X=(1+\delta U)/2$ & \mbox{\cref{sec:s2}} & model at 5, \mbox{\hyperref[nt:del_X]{p.~\pageref*{nt:del_X}}}\\
+$\mathbf n, n$ & reduced norm ideal of a quaternion ideal and its absolute norm & \mbox{\cref{sec:s3}} & irreducible, \mbox{\hyperref[nt:bn_s3]{p.~\pageref*{nt:bn_s3}}}\\
+$m$ & $3$-adic valuation $v_3(t)\ge5$ when $3$ divides $y$ & \mbox{\cref{sec:s4}} & reducible, \mbox{\hyperref[nt:m_s4]{p.~\pageref*{nt:m_s4}}}\\
+$r$ & shifted parameter $-2x$ in the discriminant congruence at $5$ & \mbox{\cref{sec:s4}} & reducible, \mbox{\hyperref[nt:r_s4]{p.~\pageref*{nt:r_s4}}}\\
+$G_i, e$ & lower ramification groups and ramification index $|G_0|$ & \mbox{\cref{sec:s4}} & ramification, \mbox{\hyperref[nt:Gi_s4]{p.~\pageref*{nt:Gi_s4}}}\\
+$J^\psi$ & quadratic twist of the Frey Jacobian $J$ by $\psi$ & \mbox{\cref{sec:s5}} & forced primes, \mbox{\hyperref[nt:Jpsi]{p.~\pageref*{nt:Jpsi}}}\\
+\end{longtable}
+\end{document}
